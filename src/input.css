@@ -17,6 +17,7 @@
     --color-cust-purple-100: hsl(275, 100%, 97%);
     --color-cust-purple-600: hsl(292, 16%, 49%);
     --color-cust-purple-950: hsl(292, 42%, 14%);
+    --color-purple-bright: hsl(280.92, 82.98%, 53.92%);
 
     /* Font size */
     --text-para: 16px;
@@ -25,22 +26,38 @@
 
 @layer components {
     .content {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.5s;
+        @apply text-cust-purple-600 overflow-hidden max-h-0 transition-[max-height] duration-500;
+    }
+
+    .acc-question {
+        @apply font-semibold flex justify-between items-center gap-4 cursor-pointer hover:text-purple-bright;
+    }
+
+    .acc-sign {
+        @apply bg-purple-bright size-8 rounded-full shrink-0 text-white;
+    }
+
+    .flex-center {
+        @apply flex items-center justify-center;
     }
 }
 
+body {
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: contain;
+    @apply md:bg-[url(/assets/images/background-pattern-desktop.svg)] bg-[url(/assets/images/background-pattern-mobile.svg)];
+}
+
 #accordian li {
-    list-style: none;
+    @apply flex flex-col gap-3 h-fit list-none;
 }
 
-#accordian label + input[type='radio']{
-    display: none;
+#accordian label+input[type='checkbox'] {
+    @apply hidden;
 }
 
-/* If radio button are checked, change max-height */
-
-#accordian label + input[type='radio']:checked + .content {
-    max-height: fit-content;
+/* If radio button is checked, change max-height of content */
+#accordian label+input[type='checkbox']:checked+.content {
+    @apply max-h-40;
 }
