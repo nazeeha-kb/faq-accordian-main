@@ -2,9 +2,9 @@
 const radio = document.querySelectorAll('input[name="accordian"]');
 
 radio.forEach(r => {
-    r.addEventListener('click', () => {
-        // changes all signs to plus
+    r.addEventListener('change', () => {
         collapseContent()
+        // changes all signs to plus
         revertSign()
         // changes checked sign to minus
         if (r.checked) {
